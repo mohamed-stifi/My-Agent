@@ -2,6 +2,7 @@ from fastapi import FastAPI
 
 from app.api.routes import router as health_router
 from app.sessions.routes import router as session_router
+from app.conversations.routes import router as conversation_router
 
 app = FastAPI(
     title="My Agent",
@@ -10,3 +11,4 @@ app = FastAPI(
 
 app.include_router(health_router)
 app.include_router(session_router)
+app.include_router(conversation_router)

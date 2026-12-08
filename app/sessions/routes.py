@@ -8,21 +8,20 @@ from app.sessions.manager import (
 )
 from app.sessions.memory_repository import InMemorySessionRepository
 
-repository = InMemorySessionRepository()
-manager = SessionManager(repository)
+from app.dependencies import get_session_manager
 
 router = APIRouter(prefix="/sessions", tags=["Sessions"])
 
 
 @router.post("")
 def create_session():
-    return manager.create_session()
+    return get_session_manager().create_session()
 
 
 @router.get("/{session_id}")
 def get_session(session_id: UUID):
     try:
-        return manager.get_session(session_id)
+        return get_session_manager().get_session(session_id)
     except SessionNotFoundError:
         raise HTTPException(status_code=404, detail="Session not found")
 
@@ -30,6 +29,6 @@ def get_session(session_id: UUID):
 @router.delete("/{session_id}")
 def close_session(session_id: UUID):
     try:
-        return manager.close_session(session_id)
+        return get_session_manager().close_session(session_id)
     except SessionNotFoundError:
         raise HTTPException(status_code=404, detail="Session not found")
