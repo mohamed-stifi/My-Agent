@@ -6,6 +6,9 @@ from app.conversations.memory_repository import (
     InMemoryConversationRepository,
 )
 
+from app.executions.manager import ExecutionManager
+from app.executions.memory_repository import InMemoryExecutionRepository
+
 session_repository = InMemorySessionRepository()
 session_manager = SessionManager(session_repository)
 
@@ -16,6 +19,13 @@ conversation_manager = ConversationManager(
     session_manager=session_manager,
 )
 
+execution_repository = InMemoryExecutionRepository()
+
+execution_manager = ExecutionManager(
+    repository=execution_repository,
+    conversation_manager=conversation_manager,
+)
+
 
 def get_session_manager() -> SessionManager:
     return session_manager
@@ -23,3 +33,7 @@ def get_session_manager() -> SessionManager:
 
 def get_conversation_manager() -> ConversationManager:
     return conversation_manager
+
+
+def get_execution_manager() -> ExecutionManager:
+    return execution_manager
